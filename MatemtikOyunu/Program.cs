@@ -1,21 +1,40 @@
-﻿// OLMASI GEREKEN DOĞRU KOD
+﻿// Program.cs
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Windows.Forms;
-using MatematikOyunu; // EKLENEN EN ÖNEMLİ SATIR BU!
+using MatematikOyunu; // Form1'in bulunduğu namespace'i ekliyoruz.
 
-namespace MatematikOyunuProjesi // Buradaki namespace adı projenizin ana ad alanı olarak kalabilir, önemli değil.
+namespace MatematikOyunuProjesi
 {
     static class Program
     {
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new Form1()); // ARTIK HATA VERMEYECEK
+
+            int baslangicSeviyesi = 1;
+
+            // Komut satırından argüman kontrolü yapılıyor.
+            if (args.Length == 2 && args[0].ToLower() == "open")
+            {
+                string seviyeArg = args[1];
+                if (seviyeArg.ToLower() == "all")
+                {
+                    baslangicSeviyesi = 5;
+                }
+                else
+                {
+                    int.TryParse(seviyeArg, out baslangicSeviyesi);
+                    if (baslangicSeviyesi < 1 || baslangicSeviyesi > 5)
+                    {
+                        baslangicSeviyesi = 1;
+                    }
+                }
+            }
+
+            // Form1'i başlangıç seviyesi parametresiyle başlatıyoruz.
+            Application.Run(new Form1(baslangicSeviyesi));
         }
     }
 }
